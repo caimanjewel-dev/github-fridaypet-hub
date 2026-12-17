@@ -26,7 +26,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand-lockup" href="index.html">
-        <img src="fdy-logo.png" alt="โลโก้ FridayPet" width="34" height="34" />
+        <img src="fdy-logo.png" alt="โลโก้ FridayPet" width="34" height="34" decoding="async" />
         <span class="brand-name">FridayPet</span>
         <span class="brand-pill">ฟรายเดย์เพ็ท</span>
       </a>
@@ -79,27 +79,26 @@
   <main class="wrap">
     <section class="section">
       <h2 class="section-title">เลือกดูสัตว์เล็กที่ FridayPet ดูแล</h2>
-      <p class="section-sub">กดเลือกประเภทสัตว์เพื่อไฮไลต์ หรือเข้าดูหมวดหมู่จริงได้ที่ <a href="https://friday-pet.com/pets">friday-pet.com/pets</a></p>
+      <p class="section-sub">กดเลือกกลุ่มสัตว์เลี้ยงเพื่อข้ามไปยังรายละเอียด หรือเข้าดูหมวดหมู่จริงได้ที่ <a href="https://friday-pet.com/pets">friday-pet.com/pets</a></p>
 
-      <div class="pet-filter-bar" role="group" aria-label="กรองกลุ่มสัตว์เลี้ยง">
-        <button type="button" class="pet-chip is-selected" data-pet-filter="all">ทั้งหมด (8 ชนิด)</button>
-        <button type="button" class="pet-chip" data-pet-filter="hay-eaters">สายกินหญ้า (กระต่าย/แกสบี้/ชินชิล่า)</button>
-        <button type="button" class="pet-chip" data-pet-filter="pocket">สายตัวจิ๋ว (แฮมสเตอร์/เม่น/ชูการ์)</button>
-        <button type="button" class="pet-chip" data-pet-filter="exotic">สายเฉพาะทาง (แพรี่ด็อก/เฟอเรท)</button>
+      <div class="pet-filter-bar" aria-label="ลิงก์ด่วนกลุ่มสัตว์เลี้ยง">
+        <a class="pet-chip" href="#hay-eaters">สายกินหญ้า (กระต่าย/แกสบี้/ชินชิล่า)</a>
+        <a class="pet-chip" href="#pocket">สายตัวจิ๋ว (แฮมสเตอร์/เม่น/ชูการ์)</a>
+        <a class="pet-chip" href="#exotic">สายเฉพาะทาง (แพรี่ด็อก/เฟอเรท)</a>
       </div>
 
       <div class="pet-cards">
-        <article class="pet-card" data-pet-group="hay-eaters">
+        <article class="pet-card" id="hay-eaters">
           <span class="pet-tag">สายกินหญ้า</span>
           <h3>กระต่าย · แกสบี้ · ชินชิล่า</h3>
           <p>คัดหญ้าแห้งไฟเบอร์สูง อาหารเม็ดคุมแคลเซียม วิตามินซีสำหรับแกสบี้ และทรายอาบน้ำสำหรับชินชิล่า</p>
         </article>
-        <article class="pet-card" data-pet-group="pocket">
+        <article class="pet-card" id="pocket">
           <span class="pet-tag">สายตัวจิ๋ว</span>
           <h3>แฮมสเตอร์ · ชูการ์ · เม่นแคระ</h3>
           <p>ธัญพืชหลากหลาย รองกรงไร้ฝุ่น ขนมขัดฟัน อาหารเสริม HPW และอุปกรณ์กรงที่ปลอดภัยต่อเล็บและผิวหนัง</p>
         </article>
-        <article class="pet-card" data-pet-group="exotic">
+        <article class="pet-card" id="exotic">
           <span class="pet-tag">สายเฉพาะทาง</span>
           <h3>แพรี่ด็อก · เฟอเรท</h3>
           <p>อาหารเฉพาะสายพันธุ์ ทั้งสายไฟเบอร์สูงสำหรับแพรี่ด็อก และโปรตีนเนื้อสัตว์แท้สำหรับเฟอเรท</p>
@@ -155,7 +154,5 @@
       </div>
     </div>
   </footer>
-
-  <script src="app.js" defer></script>
 </body>
 </html>

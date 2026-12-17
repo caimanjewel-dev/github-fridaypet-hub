@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# แทนที่ URL ด้านล่างด้วย URL จริงของ GitHub Pages หลังเปิดใช้งานแล้ว
-# Sitemap: https://YOUR_USERNAME.github.io/YOUR_REPO/sitemap.xml
+Sitemap: https://caimanjewel-dev.github.io/github-fridaypet-hub/sitemap.xml
