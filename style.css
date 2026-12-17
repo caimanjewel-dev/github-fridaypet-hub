@@ -519,17 +519,27 @@ details p {
   }
   .topbar-inner {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 12px 0 0;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 0;
   }
   .nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
     width: 100%;
-    gap: 2px;
   }
   .nav a {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     padding: 8px 10px;
+    text-align: center;
+    background: var(--surface);
+    border-bottom: none;
+    border-radius: 8px;
+  }
+  .nav a.active {
+    background: var(--indigo);
+    color: #ffffff;
   }
   .brand-pill {
     display: none;
@@ -570,5 +580,20 @@ details p {
   td {
     border-bottom: none;
     padding: 3px 0;
+  }
+  .footer-inner {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .footer-brand {
+    width: 100%;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    width: 100%;
   }
 }
