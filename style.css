@@ -78,7 +78,7 @@ summary:focus-visible {
   padding: 0 24px;
 }
 
-/* Header (static, never overlaps content on scroll) */
+/* Header (static, clean tab-bar alignment) */
 .topbar {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -89,7 +89,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 0;
+  padding: 12px 0;
   flex-wrap: wrap;
 }
 
@@ -103,24 +103,24 @@ summary:focus-visible {
 }
 
 .brand-lockup img {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   object-fit: cover;
   display: block;
 }
 
 .brand-name {
   font-weight: 700;
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   letter-spacing: -0.02em;
 }
 
 .brand-pill {
-  background: var(--cream);
+  background: var(--surface);
   color: var(--indigo);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -128,28 +128,28 @@ summary:focus-visible {
 .nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: wrap;
 }
 
 .nav a {
   text-decoration: none;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 7px 14px;
-  border-radius: 999px;
+  padding: 8px 12px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.14s ease, border-color 0.14s ease;
   white-space: nowrap;
 }
 
 .nav a:hover {
-  background: var(--surface);
-  color: var(--indigo);
+  color: var(--indigo-deep);
 }
 
 .nav a.active {
-  background: var(--indigo);
-  color: #ffffff;
+  color: var(--indigo-deep);
+  border-bottom-color: var(--coral-btn);
 }
 
 /* Hero */
@@ -454,10 +454,11 @@ details p {
 
 /* Footer */
 .footer {
-  margin-top: 36px;
+  margin-top: 40px;
   background: var(--indigo-deep);
-  color: #e6e8f4;
-  padding: 28px 0;
+  border-top: 3px solid var(--coral-btn);
+  color: #d8dbea;
+  padding: 32px 0;
   font-size: 0.9rem;
 }
 
@@ -465,12 +466,38 @@ details p {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 14px;
-  align-items: center;
+  gap: 20px 32px;
+  align-items: flex-start;
+}
+
+.footer-brand {
+  max-width: 42ch;
+}
+
+.footer-brand strong {
+  color: #ffffff;
+  font-size: 0.98rem;
+}
+
+.footer-brand p {
+  margin: 4px 0 8px;
+  color: #b8bdd4;
+  font-size: 0.86rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
 }
 
 .footer a {
   color: var(--cream);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
 }
 
 /* Tablet */
@@ -493,16 +520,16 @@ details p {
   .topbar-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-    padding: 12px 0;
+    gap: 8px;
+    padding: 12px 0 0;
   }
   .nav {
     width: 100%;
-    gap: 4px;
+    gap: 2px;
   }
   .nav a {
-    font-size: 0.85rem;
-    padding: 6px 10px;
+    font-size: 0.86rem;
+    padding: 8px 10px;
   }
   .brand-pill {
     display: none;
