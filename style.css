@@ -527,12 +527,13 @@ details p {
     display: flex;
     flex-wrap: nowrap;
     justify-content: space-between;
-    gap: 4px;
+    align-items: center;
+    gap: 2px;
     width: 100%;
   }
   .nav a {
-    font-size: 0.875rem;
-    padding: 8px 6px;
+    font-size: clamp(0.74rem, 3.3vw, 0.875rem);
+    padding: 8px 2px;
     text-align: center;
     background: transparent;
     border-bottom: 2px solid transparent;
