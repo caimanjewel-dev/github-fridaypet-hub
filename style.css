@@ -78,19 +78,19 @@ summary:focus-visible {
   padding: 0 24px;
 }
 
-/* Header (static, clean tab-bar alignment) */
+/* Header (static, single-row desktop + clean pure-CSS drawer on mobile) */
 .topbar {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
+  position: relative;
 }
 
 .topbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  flex-wrap: wrap;
+  gap: 20px;
+  min-height: 66px;
 }
 
 .brand-lockup {
@@ -103,8 +103,8 @@ summary:focus-visible {
 }
 
 .brand-lockup img {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 9px;
   object-fit: cover;
   display: block;
@@ -112,7 +112,7 @@ summary:focus-visible {
 
 .brand-name {
   font-weight: 700;
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   letter-spacing: -0.02em;
 }
 
@@ -125,31 +125,58 @@ summary:focus-visible {
   border-radius: 999px;
 }
 
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--indigo-deep);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  user-select: none;
+}
+
+.nav-toggle:focus-visible + .nav-btn {
+  outline: 2px solid var(--coral-btn);
+  outline-offset: 2px;
+}
+
 .nav {
   display: flex;
   align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .nav a {
   text-decoration: none;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  padding: 8px 12px;
-  border-bottom: 2px solid transparent;
-  transition: color 0.14s ease, border-color 0.14s ease;
+  padding: 8px 14px;
+  border-radius: 9px;
   white-space: nowrap;
+  transition: color 0.14s ease, background 0.14s ease;
 }
 
 .nav a:hover {
   color: var(--indigo-deep);
+  background: var(--surface);
 }
 
 .nav a.active {
-  color: var(--indigo-deep);
-  border-bottom-color: var(--coral-btn);
+  color: #ffffff;
+  background: var(--indigo);
 }
 
 /* Hero */
@@ -513,36 +540,38 @@ details p {
 }
 
 /* Mobile */
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .wrap {
     padding: 0 16px;
   }
   .topbar-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    padding: 10px 0 0;
+    flex-wrap: wrap;
+    min-height: 60px;
+    padding: 10px 0;
+    gap: 0;
+  }
+  .nav-btn {
+    display: inline-flex;
+    margin-left: auto;
   }
   .nav {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
+    padding: 12px 0 6px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+    gap: 4px;
+  }
+  .nav-toggle:checked ~ .nav {
+    display: flex;
   }
   .nav a {
-    font-size: clamp(0.74rem, 3.3vw, 0.875rem);
-    padding: 8px 2px;
-    text-align: center;
-    background: transparent;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-  }
-  .nav a.active {
-    background: transparent;
-    color: var(--indigo-deep);
-    border-bottom-color: var(--coral-btn);
+    font-size: 0.96rem;
+    padding: 11px 14px;
+    text-align: left;
+    border-radius: 10px;
   }
   .brand-pill {
     display: none;
